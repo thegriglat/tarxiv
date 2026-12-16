@@ -349,7 +349,9 @@ func TestLockedPipelineReadOnly(t *testing.T) {
 		Extractor: fakeExtractor{}, NoLLM: true,
 	})
 	p := newLockedPipeline(runner, st, func() (*Lock, error) { return AcquireLock(te.paths.StateDir, "tui") },
-		slog.New(slog.DiscardHandler), time.Now, 20*time.Millisecond)
+		// The store stamps rows with testNow: read-only progress must use
+		// the same clock, or the rows are "old" once testNow has passed.
+		slog.New(slog.DiscardHandler), func() time.Time { return testNow }, 20*time.Millisecond)
 	if err := p.Start(ctx); err != nil {
 		t.Fatal(err)
 	}
@@ -419,7 +421,7 @@ func TestLockedPipelineStopWhileWaiting(t *testing.T) {
 	defer external.Release()
 	runner := pipeline.New(pipeline.Deps{Paths: te.paths, Store: st, Fetcher: fetch.Stub{}, NoLLM: true})
 	p := newLockedPipeline(runner, st, func() (*Lock, error) { return AcquireLock(te.paths.StateDir, "tui") },
-		slog.New(slog.DiscardHandler), time.Now, 10*time.Millisecond)
+		slog.New(slog.DiscardHandler), func() time.Time { return testNow }, 10*time.Millisecond)
 	if err := p.Start(context.Background()); err != nil {
 		t.Fatal(err)
 	}
