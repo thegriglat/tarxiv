@@ -1,0 +1,14 @@
+✓ config       $HOME/config/tarxiv/config.yml
+✓ database     $HOME/data/tarxiv/tarxiv.db (sqlite-vec v0.1.6)
+✓ ollama       version 0.40.12 at $OLLAMA
+✓ model        gemma4:12b
+✓ model        bge-m3
+! model        tarxiv-summarizer is outdated (rebuilt on the next start)
+               fix: tarxiv init
+✓ model        tarxiv-ask (up to date)
+✓ pdftotext    /usr/bin/pdftotext
+✓ opener       /usr/bin/xdg-open
+
+library: 5 papers (3 new), 3 summarized, 0 embedded; queue: download 1, download 1 failed, summarize 1
+
+Ready. Next: tarxiv fetch --since 2d   (or just: tarxiv)

@@ -1,0 +1,95 @@
+# tarxiv example config: AI/LLM, software engineering and systems feeds.
+# Copy to ~/.config/tarxiv/config.yml and adjust.
+#
+# An arXiv feed is a list of categories (OR'ed) plus an optional `query` (AND'ed),
+# written in arXiv API syntax: abs:, ti:, au:, AND/OR/ANDNOT, "phrases".
+# Category list: https://arxiv.org/category_taxonomy
+#
+# Volumes were measured over the week of 2026-12-02..09 (papers per week). Unfiltered:
+#   cs.AI 1514, cs.LG 1440, cs.CV 1532, cs.CL 617, cs.CR 335, which is ~400 papers/day.
+#   gemma4:12b needs ~12 s per paper (docs/BENCH.md), so 400/day is ~1.3 h of GPU time.
+#   The GPU can keep up, but nobody reads 400 one-liners a day. Broad AI categories are
+#   therefore narrowed by a query; narrow ones (SE, systems) are taken whole.
+# Total: ~1000/week incl. overlaps, about 120 papers/day and ~25 min of GPU time.
+
+feeds:
+  # --- AI / LLM -----------------------------------------------------------
+  - name: llm-agents                       # ~300/week, the largest; narrow it first if overloaded
+    categories: [cs.AI, cs.CL, cs.MA]
+    query: '(abs:agent OR abs:agents OR abs:agentic) AND (abs:LLM OR abs:"language model" OR abs:"language models")'
+
+  - name: ai4code                          # ~115/week, LLMs for code and SE
+    categories: [cs.SE, cs.PL, cs.AI, cs.LG, cs.CL]
+    query: 'abs:"code generation" OR abs:"program synthesis" OR abs:"coding agent" OR abs:"code agent" OR abs:"software engineering" OR abs:"code review" OR abs:"code LLM"'
+
+  - name: rag                              # ~45/week
+    categories: [cs.CL, cs.IR, cs.AI]
+    query: 'abs:"retrieval-augmented" OR abs:"retrieval augmented" OR abs:RAG'
+
+  - name: llm-systems                      # ~105/week, inference, serving, quantization
+    categories: [cs.DC, cs.LG, cs.PF, cs.AR]
+    query: 'abs:"LLM inference" OR abs:"LLM serving" OR abs:quantization OR abs:"KV cache" OR abs:"speculative decoding"'
+
+  - name: llm-security                     # ~35/week
+    categories: [cs.CR, cs.CL, cs.AI]
+    query: 'abs:"prompt injection" OR abs:jailbreak OR abs:jailbreaking'
+
+  # --- Software engineering / systems ---------------------------------------
+  - name: se-pl                            # ~220/week, all of software engineering + programming languages
+    categories: [cs.SE, cs.PL]
+
+  - name: systems                          # ~205/week, distributed systems, databases, performance, OS
+    categories: [cs.DC, cs.DB, cs.PF, cs.OS]
+
+  # --- Disabled: too large without a filter; enable with a query ------------
+  # - name: ml-theory
+  #   categories: [cs.LG, stat.ML]
+  #   query: 'abs:generalization OR abs:"scaling law" OR abs:"scaling laws"'
+  # - name: security
+  #   categories: [cs.CR]                  # ~335/week unfiltered
+  # - name: hci
+  #   categories: [cs.HC]                  # ~145/week
+
+  # --- Tag feeds: local filter over accepted LLM tags (tags view T, accept A) -
+  # Useful after a couple of weeks, once a tag vocabulary has accumulated.
+  # - name: moe
+  #   tag: mixture-of-experts
+  # - name: evals
+  #   tag: llm-evaluation
+
+fetch:
+  initial_days: 2              # first run: ~250 papers; more means a longer first analysis
+  refresh_interval: 1h         # re-fetch feeds while the TUI is open; 0 = off
+  max_results_per_feed: 300    # cap per feed per run (matters after a long break)
+
+pipeline:
+  download_workers: 2
+  embed_batch: 16
+
+ollama:
+  url: http://localhost:11434
+  base_model: gemma4:12b
+  summarizer_model: tarxiv-summarizer
+  ask_model: tarxiv-ask
+  embed_model: bge-m3
+  input_token_budget: 16000   # docs/BENCH.md: num_ctx 24k, 16k-token text budget
+
+summary:
+  language: ru                 # summary/answer language (e.g. en, ru, de); tags are always English
+
+rag:
+  top_k: 10
+  answer: true
+
+ui:
+  language: en                 # UI language: en or ru (ru is also available); independent of summary.language
+  day_separators: false
+  hide_seen: false
+  # open_cmd: xdg-open         # default per OS: xdg-open (Linux/BSD), open (macOS), cmd /c start "" (Windows)
+  split: true                  # card next to the list on screens ≥ 100 columns
+
+cache:
+  max_age_days: 60             # delete PDFs/text older than 60 days (except favourites); summaries and RAG memory stay
+
+tags:
+  min_suggestions: 3           # tags view (T): hide suggested tags seen on fewer papers; accepted ones always show

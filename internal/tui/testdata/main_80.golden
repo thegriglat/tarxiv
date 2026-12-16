@@ -1,0 +1,24 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru                             
+    Название / Кратко                                                   Ур      
+ ── ср 16 дек ───────────────────────────────────────────────────────────────── 
+ ▐✶ Late-Chunking Retrieval: Encoding Before Splitting Improves Dense…  3       
+ ▐  чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения                
+  ∙ Sparse MoE Routing with Entropy Balancing                           4       
+    роутинг по энтропии снижает дисбаланс экспертов в 3 раза                    
+  ∙ RAGBench-2: A Harder Benchmark for Retrieval-Augmented Generation       ⇣ ◌ 
+    We propose a benchmark for ragbench-2: a harder benchmark for retrieval-au… 
+  ∙ Ring Attention Revisited                                                  ⠋ 
+    We study ring attention revisited.                                          
+  ✶ Self-Routing Agents for Multi-Retriever Question Answering          3       
+    агент сам выбирает retriever; +7 EM на HotpotQA                             
+  ∙ On Generalization of Sparse Mixture Models                          5       
+    теория; полезно, только если занимаетесь PAC-Bayes                          
+  ∙ Judging the Judges: LLM Relevance Labels vs Human Assessors         2   ✗   
+    LLM-разметка совпадает с асессорами в 86% случаев                           
+  ∙ Expert Merging Without Retraining                                         ✗ 
+    We introduce a new approach to expert merging without retraining.           
+  ∙ Tokenizer-Free Language Models at Scale                             3   ◦   
+    байтовая модель 1B догоняет BPE при вдвое большем бюджете                   
+  ✶ Semantic Chunk Boundaries for Long Documents                        2       
+ [все] 1/50                                                                     
+                                                                                

@@ -1,0 +1,32 @@
+2612.00005v1  Late Chunking for Long-Context Retrieval
+  Ada Lovelace, Alan Turing
+  2026-12-14 · cs.CL · new · tags: llm-evaluation, rag
+  https://arxiv.org/abs/2612.00005v1
+
+  Late chunking keeps context in chunk embeddings
+  Topic: late chunking for dense retrieval · Kind: method · Level: 3/5
+  Prerequisites: dense retrieval, token embeddings, nDCG
+
+Problem
+  Retrieval-augmented generation retrieves too many irrelevant chunks for long
+  questions.
+
+Approach
+  Late chunking: embed the whole document first, then pool token embeddings per
+  chunk.
+
+Results
+  • +4.1 nDCG@10 on BEIR
+  • 2x fewer chunks retrieved at equal recall
+
+Read if
+  you build RAG pipelines over long documents.
+
+  Suggested tags: late-chunking, llm-evaluation, rag
+  summary from pdf, tarxiv-summarizer, 2026-12-15
+
+Abstract
+  We study late chunking for long-context retrieval.
+
+Text
+Full text of late chunking.

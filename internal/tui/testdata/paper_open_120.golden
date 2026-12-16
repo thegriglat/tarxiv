@@ -1,0 +1,40 @@
+ все 11 │ ✶ 7 │ ◷ 4 │ rag 8 │ ml 4 │ moe 3 │ nlp-ru                                                                     
+  Late-Chunking Retrieval: Encoding Before Splitting Improves Dense Retrieval                                           
+  ✶ 2612.11873v1 · cs.CL · 16 дек · Petrov, Natarajan                                                                   
+  позднее чанкирование для dense-поиска · метод · Уровень 3                                                             
+  Нужно знать: dense retrieval, эмбеддинги токенов, nDCG                                                                
+  [rag]  предложено: chunking, beir                                                                                     
+                                                                                                                        
+  чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения                                                          
+  Читать, если  строите RAG по длинным документам                                                                       
+                                                                                                                        
+  Проблема      при обычном подходе теряется контекст документа; качество на длинных текстах проседает                  
+  Подход        авторы кодируют документ целиком и переносят агрегацию на последний шаг, не меняя                       
+                индекс                                                                                                  
+  Результаты    - +4.1 nDCG@10 на BEIR (среднее по 13 задачам)                                                          
+                - без изменения индекса и дообучения                                                                    
+                - в 1.3 раза медленнее индексирование                                                                   
+                                                                                                                        
+  Abstract ▾   Текст (10 стр.) ▸   Ctrl-O: PDF                                                                          
+                                                                                                                        
+  We introduce a new approach to late-chunking retrieval: encoding before splitting improves dense                      
+  retrieval. Existing approaches either ignore the structure of the problem or require expensive                        
+  retraining. We propose a simple method and evaluate it on a wide range of benchmarks; чанкинг после                   
+  энкодера даёт +4.1 nDCG на BEIR без дообучения. Our analysis shows where the gains come from and                      
+  when the method fails. Code and data are released.                                                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [все] 1/50 · 2612.11873v1                                                                                              
+                                                                                                                        

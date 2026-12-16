@@ -1,0 +1,16 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru │ ?late chunking ✕                                                  
+         Название / Кратко                               Ур      │ По вашей библиотеке это, скорее всего, Late-Chunking 
+ ▐✶ [1]  Late-Chunking Retrieval: Encoding Before Spli…  3       │ Retrieval: Encoding Before Splitting Improves Dense  
+ ▐       чанкинг после энкодера даёт +4.1 nDCG на BEIR без дооб… │ Retrieval [1]: документ кодируется целиком, а чанки  
+    [2]  Chunking Matters: A Study of Segmentation for…  1       │ пулятся после энкодера. Сравнение энкодеров для      
+         систематически сравнивают 9 стратегий чанкинга          │ длинных документов — в [2]; ускорение самого         
+    [3]  Adaptive Chunking for Long Documents                ◦ ◌ │ attention на длинном контексте — в [3] и [5].        
+         We study adaptive chunking for long documents.          │                                                      
+    [4]  Chunk-Level Scalable Chunking via Self-Superv…  4   ◦   │ Если нужно одно чтение — начните с [1].              
+         сжатие KV-кэша поднимает EM на 4 пунктов на 5 из 6 бен… │                                                      
+  ✶ [5]  Late Reranking for Long Documents               4       │ — tarxiv-ask · по 10 сводкам · 0.0s                  
+         предобучение на синтетике снижает память на 30% на 5 и… │                                                      
+    [6]  Chunk-Level Hierarchical Chunking in Mixture-…  5       │                                                      
+         простая эвристика снижает память на 40% на русском и а… │                                                      
+ [?late chunking] 1/10                                           │ [answer] tarxiv-ask · 10 сводок · 0.0s               
+                                                                                                                        

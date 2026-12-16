@@ -1,0 +1,24 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ llm-a… │ ai4co… │ llm-s… │ llm-s… │ se-pl  
+    Название / Кратко                                                   Ур      
+ ── ср 16 дек ───────────────────────────────────────────────────────────────── 
+ ▐∙ Sparse MoE Routing with Entropy Balancing                           4       
+ ▐  роутинг по энтропии снижает дисбаланс экспертов в 3 раза                    
+  ∙ Ring Attention Revisited                                                  ⠋ 
+    We study ring attention revisited.                                          
+  ∙ On Generalization of Sparse Mixture Models                          5       
+    теория; полезно, только если занимаетесь PAC-Bayes                          
+  ∙ Expert Merging Without Retraining                                         ✗ 
+    We introduce a new approach to expert merging without retraining.           
+ ── вт 15 дек ───────────────────────────────────────────────────────────────── 
+    FlashDecoding-3: Fast Decoding of Long Contexts                     4       
+    декодинг длинных контекстов в 2.4 раза быстрее на H100                      
+    Mixture of Depths for Efficient Transformers                              ◌ 
+    We present a systematic analysis of mixture of depths for efficient transf… 
+    Scaling Laws for Sparse Experts                                     4       
+    законы масштабирования MoE: оптимум — 64 эксперта                           
+ ── пн 14 дек ───────────────────────────────────────────────────────────────── 
+    Lattice Field Theory with Normalizing Flows                         5       
+    потоки ускоряют сэмплирование решёточных полей в 10 раз                     
+    Retrieval Heads in Long-Context Transformers                        4   ✗   
+ [ml] 1/15                                                                      
+                                                                                

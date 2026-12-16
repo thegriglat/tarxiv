@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/LHilrmO58PMAheW0n/0GXJLUhL0</id>
+  <title>arXiv Query: search_query=(cat:cs.CL OR cat:cs.IR) AND submittedDate:"202412010000 TO 202412050000"&amp;id_list=&amp;start=0&amp;max_results=5</title>
+  <updated>2026-12-15T21:51:07Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.IR)+AND+submittedDate:%22202412010000+TO+202412050000%22&amp;start=0&amp;max_results=5&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>231</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2412.03775v1</id>
+    <title>WithdrarXiv: A Large-Scale Dataset for Retraction Study</title>
+    <updated>2024-12-04T23:36:23Z</updated>
+    <link href="https://arxiv.org/abs/2412.03775v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.03775v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Retractions play a vital role in maintaining scientific integrity, yet systematic studies of retractions in computer science and other STEM fields remain scarce. We present WithdrarXiv, the first large-scale dataset of withdrawn papers from arXiv, containing over 14,000 papers and their associated retraction comments spanning the repository's entire history through September 2024. Through careful analysis of author comments, we develop a comprehensive taxonomy of retraction reasons, identifying 10 distinct categories ranging from critical errors to policy violations. We demonstrate a simple yet highly accurate zero-shot automatic categorization of retraction reasons, achieving a weighted average F1-score of 0.96. Additionally, we release WithdrarXiv-SciFy, an enriched version including scripts for parsed full-text PDFs, specifically designed to enable research in scientific feasibility studies, claim verification, and automated theorem proving. These findings provide valuable insights for improving scientific quality control and automated verification systems. Finally, and most importantly, we discuss ethical issues and take a number of steps to implement responsible data release while fostering open science in this area.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T23:36:23Z</published>
+    <arxiv:comment>11 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Delip Rao</name>
+    </author>
+    <author>
+      <name>Jonathan Young</name>
+    </author>
+    <author>
+      <name>Thomas Dietterich</name>
+    </author>
+    <author>
+      <name>Chris Callison-Burch</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.03761v1</id>
+    <title>Language Model Meets Prototypes: Towards Interpretable Text Classification Models through Prototypical Networks</title>
+    <updated>2024-12-04T22:59:35Z</updated>
+    <link href="https://arxiv.org/abs/2412.03761v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.03761v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pretrained transformer-based Language Models (LMs) are well-known for their ability to achieve significant improvement on NLP tasks, but their black-box nature, which leads to a lack of interpretability, has been a major concern. My dissertation focuses on developing intrinsically interpretable models when using LMs as encoders while maintaining their superior performance via prototypical networks. I initiated my research by investigating enhancements in performance for interpretable models of sarcasm detection. My proposed approach focuses on capturing sentiment incongruity to enhance accuracy while offering instance-based explanations for the classification decisions. Later, I developed a novel white-box multi-head graph attention-based prototype network designed to explain the decisions of text classification models without sacrificing the accuracy of the original black-box LMs. In addition, I am working on extending the attention-based prototype network with contrastive learning to redesign an interpretable graph neural network, aiming to enhance both the interpretability and performance of the model in document classification.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T22:59:35Z</published>
+    <arxiv:comment>2 pages, 1 figure, accepted by AAAI25 DC</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ximing Wen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.03736v2</id>
+    <title>Domain-specific Question Answering with Hybrid Search</title>
+    <updated>2024-12-21T20:28:23Z</updated>
+    <link href="https://arxiv.org/abs/2412.03736v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.03736v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Domain specific question answering is an evolving field that requires specialized solutions to address unique challenges. In this paper, we show that a hybrid approach combining a fine-tuned dense retriever with keyword based sparse search methods significantly enhances performance. Our system leverages a linear combination of relevance signals, including cosine similarity from dense retrieval, BM25 scores, and URL host matching, each with tunable boost parameters. Experimental results indicate that this hybrid method outperforms our single-retriever system, achieving improved accuracy while maintaining robust contextual grounding. These findings suggest that integrating multiple retrieval methodologies with weighted scoring effectively addresses the complexities of domain specific question answering in enterprise settings.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T22:04:13Z</published>
+    <arxiv:comment>AAAI-25 Workshop on Document Understanding and Intelligence</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Dewang Sultania</name>
+    </author>
+    <author>
+      <name>Zhaoyu Lu</name>
+    </author>
+    <author>
+      <name>Twisha Naik</name>
+    </author>
+    <author>
+      <name>Franck Dernoncourt</name>
+    </author>
+    <author>
+      <name>David Seunghyun Yoon</name>
+    </author>
+    <author>
+      <name>Sanat Sharma</name>
+    </author>
+    <author>
+      <name>Trung Bui</name>
+    </author>
+    <author>
+      <name>Ashok Gupta</name>
+    </author>
+    <author>
+      <name>Tushar Vatsa</name>
+    </author>
+    <author>
+      <name>Suhas Suresha</name>
+    </author>
+    <author>
+      <name>Ishita Verma</name>
+    </author>
+    <author>
+      <name>Vibha Belavadi</name>
+    </author>
+    <author>
+      <name>Cheng Chen</name>
+    </author>
+    <author>
+      <name>Michael Friedrich</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.03719v2</id>
+    <title>From Language Models over Tokens to Language Models over Characters</title>
+    <updated>2025-06-09T18:02:51Z</updated>
+    <link href="https://arxiv.org/abs/2412.03719v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.03719v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern language models are internally -- and mathematically -- distributions over $\it{token}$ strings rather than $\it{character}$ strings, posing numerous challenges for programmers building user applications on top of them. For example, if a prompt is specified as a character string, it must be tokenized before passing it to the token-level language model. Thus, the tokenizer and consequent processing are very sensitive to the specification of the prompt (e.g., whether the prompt ends with a space or not). This paper presents algorithms for converting token-level language models to character-level ones. We present both exact and approximate algorithms. In the empirical portion of the paper, we benchmark the practical runtime and approximation quality. Across four publicly available language models, we find that -- even with a small computation budget -- our method is able to accurately approximate the character-level distribution at reasonably fast speeds, and that a significant improvement in the language model's compression rate (bits/byte) is achieved.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T21:19:20Z</published>
+    <arxiv:comment>ICML 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Tim Vieira</name>
+    </author>
+    <author>
+      <name>Ben LeBrun</name>
+    </author>
+    <author>
+      <name>Mario Giulianelli</name>
+    </author>
+    <author>
+      <name>Juan Luis Gastaldi</name>
+    </author>
+    <author>
+      <name>Brian DuSell</name>
+    </author>
+    <author>
+      <name>John Terilla</name>
+    </author>
+    <author>
+      <name>Timothy J. O'Donnell</name>
+    </author>
+    <author>
+      <name>Ryan Cotterell</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.03704v3</id>
+    <title>Scaling Inference-Time Search with Vision Value Model for Improved Visual Comprehension</title>
+    <updated>2025-06-30T20:29:34Z</updated>
+    <link href="https://arxiv.org/abs/2412.03704v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.03704v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite significant advancements in vision-language models (VLMs), there lacks effective approaches to enhance response quality by scaling inference-time computation. This capability is known to be a core step towards the self-improving models in recent large language model studies. In this paper, we present Vision Value Model (VisVM) that can guide VLM inference-time search to generate responses with better visual comprehension. Specifically, VisVM not only evaluates the generated sentence quality in the current search step, but also anticipates the quality of subsequent sentences that may result from the current step, thus providing a long-term value. In this way, VisVM steers VLMs away from generating sentences prone to hallucinations or insufficient detail, thereby producing higher quality responses. Experimental results demonstrate that VisVM-guided search significantly enhances VLMs' ability to generate descriptive captions with richer visual details and fewer hallucinations, compared with greedy decoding and search methods with other visual reward signals. Furthermore, we find that self-training the model with the VisVM-guided captions improve VLM's performance across a wide range of multimodal benchmarks, indicating the potential for developing self-improving VLMs. Our value model and code are available at https://github.com/si0wang/VisVM.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-04T20:35:07Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Xiyao Wang</name>
+    </author>
+    <author>
+      <name>Zhengyuan Yang</name>
+    </author>
+    <author>
+      <name>Linjie Li</name>
+    </author>
+    <author>
+      <name>Hongjin Lu</name>
+    </author>
+    <author>
+      <name>Yuancheng Xu</name>
+    </author>
+    <author>
+      <name>Chung-Ching Lin</name>
+    </author>
+    <author>
+      <name>Kevin Lin</name>
+    </author>
+    <author>
+      <name>Furong Huang</name>
+    </author>
+    <author>
+      <name>Lijuan Wang</name>
+    </author>
+  </entry>
+</feed>

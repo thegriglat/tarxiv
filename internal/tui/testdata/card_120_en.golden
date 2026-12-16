@@ -1,0 +1,30 @@
+ all 11 │ ✶ 7 │ ◷ 4 │ rag 8 │ ml 4 │ moe 3 │ nlp-ru                                                                     
+  Late-Chunking Retrieval: Encoding Before Splitting Improves Dense Retrieval                                           
+  ✶ 2612.11873v1 · cs.CL · 16 Dec · Petrov, Natarajan                                                                   
+  late chunking for dense retrieval · method · Level 3                                                                  
+  Prerequisites: dense retrieval, token embeddings, nDCG                                                                
+  [rag]  suggested: chunking, beir                                                                                      
+                                                                                                                        
+  chunking after the encoder gives +4.1 nDCG on BEIR without fine-tuning                                                
+  Read if   you build RAG over long documents                                                                           
+                                                                                                                        
+  Problem   the usual approach loses the document context; quality drops on long texts                                  
+  Approach  the authors encode the whole document and move pooling to the last step, keeping the index                  
+            as is                                                                                                       
+  Results   - +4.1 nDCG@10 on BEIR (mean over 13 tasks)                                                                 
+            - no index change and no fine-tuning                                                                        
+            - 1.3x slower indexing                                                                                      
+                                                                                                                        
+  Abstract ▸   Text (10 pp.) ▸   Ctrl-O: PDF                                                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [all] 1/50 · 2612.11873v1                                                                                              
+                                                                                                                        

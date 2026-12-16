@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made in the legacy arXiv API layout: per-element xmlns, multi-line
+     titles and abstracts, arxiv:primary_category with a scheme, a duplicate
+     category, a primary category missing from the category list, a missing
+     PDF link and an id without a version. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <link href="http://arxiv.org/api/query?search_query=cat:hep-th" rel="self" type="application/atom+xml"/>
+  <title type="html">ArXiv Query: search_query=cat:hep-th</title>
+  <id>http://arxiv.org/api/legacy</id>
+  <updated>2024-12-05T00:00:00-05:00</updated>
+  <opensearch:totalResults xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">1234</opensearch:totalResults>
+  <opensearch:startIndex xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">10</opensearch:startIndex>
+  <opensearch:itemsPerPage xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">2</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/hep-th/9901001v1</id>
+    <updated>1999-01-05T10:00:00Z</updated>
+    <published>1999-01-01T01:01:10Z</published>
+    <title>String Junctions and
+  Their Duals   in Heterotic
+  String Theory</title>
+    <summary>  We study string junctions
+in heterotic string theory.
+
+ Second line.
+</summary>
+    <author>
+      <name>  Yosuke   Imamura </name>
+    </author>
+    <arxiv:comment xmlns:arxiv="http://arxiv.org/schemas/atom">13 pages</arxiv:comment>
+    <link href="http://arxiv.org/abs/hep-th/9901001v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/hep-th/9901001v1" rel="related" type="application/pdf"/>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>https://arxiv.org/abs/2412.00001</id>
+    <updated>2024-12-02T10:00:00Z</updated>
+    <published>2024-12-01T09:00:00Z</published>
+    <title>No   version, no PDF link</title>
+    <summary>Abstract.</summary>
+    <author><name>A. Author</name></author>
+    <author><name>B. Author</name></author>
+    <arxiv:primary_category xmlns:arxiv="http://arxiv.org/schemas/atom" term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

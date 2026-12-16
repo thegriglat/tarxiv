@@ -1,0 +1,62 @@
+# GoReleaser config: https://goreleaser.com
+# To release, push a tag `vX.Y.Z`; .github/workflows/release.yml then builds and publishes it.
+version: 2
+
+project_name: tarxiv
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: tarxiv
+    main: ./cmd/tarxiv
+    binary: tarxiv
+    env:
+      - CGO_ENABLED=0          # SQLite + sqlite-vec run via WebAssembly, no cgo needed
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+      - config.example.yml
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "^ci:"
+      - "Merge "
+
+release:
+  github:
+    owner: thegriglat
+    name: tarxiv
+  prerelease: auto           # tags such as v0.2.0-rc1 are marked as pre-releases
+  footer: |
+    **Runtime requirements:** [Ollama](https://ollama.com) with `gemma4:12b` and `bge-m3`, and `pdftotext` (poppler).
+    See the [README](https://github.com/thegriglat/tarxiv#readme) for setup.

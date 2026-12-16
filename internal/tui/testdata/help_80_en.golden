@@ -1,0 +1,30 @@
+ all 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru                             
+ ▐ tarxiv keys:                                                                 
+                                                                                
+   [-] symbols                                                                  
+           ∙  new paper                                                         
+           ✶  favorite                                                          
+           ◷  saved for later                                                   
+           ⇣  PDF downloading / text extracting                                 
+           ◦  no PDF                                                            
+           ◌  queued (analysis, job, tag suggested)                             
+           ⠋  analysing / running                                               
+           ✓  done / accepted / fetch succeeded                                 
+           ✗  error (red) / tag rejected                                        
+           ⋯  stage paused                                                      
+           ⋄  embeddings (status line)                                          
+           ⟳  feed fetch (status line)                                          
+           ↪  tag alias                                                         
+           ◌  feed never fetched                                                
+                                                                                
+   [-] general                                                                  
+   Tabs                                                                         
+         Tab tab-next             next tab                                      
+   Shift-Tab tab-prev             previous tab                                  
+           → tab-next             next tab (in a list)                          
+           ← tab-prev             previous tab (in a list)                      
+         1-9 tab-goto             tab by number                                 
+   Switching views                                                              
+           m view-main            back to the tab's list                        
+ [help] 1/108                                                                   
+                                                                                

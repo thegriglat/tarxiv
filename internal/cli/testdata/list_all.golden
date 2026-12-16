@@ -1,0 +1,6 @@
+id	date	status	title	one_liner
+2612.00005	2026-12-14	new	Late Chunking for Long-Context Retrieval	Late chunking keeps context in chunk embeddings
+2612.00004	2026-12-14	later	Evaluating RAG with LLM Judges	LLM judges agree with humans on RAG answers
+2612.00003	2026-12-13	seen	Speculative Decoding at Scale	
+2612.00002	2026-12-10	new	Sparse Retrieval Revisited	BM25 still wins on short queries
+2612.00001	2026-12-01	new	A Survey of KV Caches	

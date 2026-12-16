@@ -1,0 +1,14 @@
+/bin/
+/tarxiv
+*.test
+*.out
+coverage.*
+*.db
+*.db-wal
+*.db-shm
+.idea/
+.vscode/
+
+# Claude Code worktrees/local state
+/.claude/
+/dist/

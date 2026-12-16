@@ -1,0 +1,5 @@
+{"status":"using existing layer sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391"}
+{"status":"creating new layer sha256:5f2a8ab1b8f0a1a0e2b1d6f0c3c2f4a3b1e5d6c7a8b9c0d1e2f3a4b5c6d7e8f9"}
+{"status":"using existing layer sha256:7008a656050bed18f6741406a631e83fa75ee1a02308f2e4f40d978cfbb3ce4b"}
+{"status":"writing manifest"}
+{"status":"success"}

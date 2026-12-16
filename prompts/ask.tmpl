@@ -1,0 +1,20 @@
+{{/* DRAFT — будет доработано по опыту эксплуатации */ -}}
+{{/* User-сообщение для tarxiv-ask. Контракт переменных: docs/PROMPTS.md */ -}}
+Candidate papers from my library (search results, best first; some may be irrelevant):
+{{range .Results}}
+[{{.N}}] {{.Title}} (arXiv:{{.ID}})
+{{- if .Topic}}
+Topic: {{.Topic}}{{end}}
+One-liner: {{.OneLiner}}
+{{- if .Problem}}
+Problem: {{.Problem}}{{end}}
+{{- if .Approach}}
+Approach: {{.Approach}}{{end}}
+{{- if .Results}}
+Results: {{range $i, $r := .Results}}{{if $i}}; {{end}}{{$r}}{{end}}{{end}}
+{{- if .Tags}}
+Tags: {{range $i, $t := .Tags}}{{if $i}}, {{end}}{{$t}}{{end}}{{end}}
+{{end}}
+Question: {{.Question}}
+
+Answer in {{.Language}} in 2–6 sentences using only the papers above, citing them as [n]. If none of them is about this, reply with one sentence saying that nothing was found (optionally one more sentence naming a single genuinely close paper) and stop — do not list what the other papers are about.

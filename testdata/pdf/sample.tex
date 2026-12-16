@@ -1,0 +1,54 @@
+% Source of sample.pdf, a tiny fake paper used by internal/pdf tests.
+% Rebuild: pdflatex -interaction=batchmode sample.tex (then delete .aux/.log).
+\documentclass[11pt]{article}
+\usepackage[a5paper,margin=18mm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{Late Chunking for Dense Retrieval}
+\fancyfoot[C]{\thepage}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\title{Late Chunking for Dense Retrieval}
+\author{A. Author \and B. Author}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+We study late chunking, a simple technique that splits documents into chunks
+after the transformer encoder instead of before it.
+\end{abstract}
+\section{Introduction}
+Retrieval-augmented generation systems typically split long documents into
+independent passages before encoding them. Unfortunately, the contextualization
+of each passage is lost, and pronouns or abbreviations become ambiguous.
+Characterization of this phenomenon requires comprehensive experimentation
+with representative benchmarks and straightforward implementations.
+We propose to encode the whole document once and to pool token embeddings
+afterwards, which preserves the surrounding context of every chunk.
+\section{Method}
+Given a document of $n$ tokens, the encoder produces contextualized token
+representations. Chunk boundaries are applied only at the pooling step, so
+every chunk embedding benefits from bidirectional attention over the
+entire document. The procedure introduces no additional parameters and
+requires no fine-tuning whatsoever; it is compatible with any long-context
+embedding model. Interestingly, the computational overhead is negligible.
+\section{Results}
+On BEIR, late chunking improves nDCG@10 by 4.1 points on average compared
+with naive chunking. Improvements are largest on datasets with long,
+interconnected documents such as scientific articles and legal contracts.
+Notwithstanding these encouraging measurements, shorter documents benefit
+considerably less, which is consistent with our hypothesis.
+\section{Conclusion}
+Late chunking is a free lunch for dense retrieval over long documents.
+\newpage
+\section*{Acknowledgments}
+We thank the anonymous reviewers for their helpful comments.
+\begin{thebibliography}{9}
+\bibitem{a} J. Doe. Dense passage retrieval. In Proc. EMNLP, 2020.
+\bibitem{b} R. Roe. Long-context embeddings. arXiv preprint, 2024.
+\end{thebibliography}
+\appendix
+\section{Additional Experiments}
+This appendix contains ablations that are not relevant for the summary.
+\end{document}

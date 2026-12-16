@@ -1,0 +1,10 @@
+✓ config       $HOME/config/tarxiv/config.yml (copied from $SRC)
+✓ database     $HOME/data/tarxiv/tarxiv.db (sqlite-vec v0.1.6)
+✓ ollama       version 0.40.12 at $OLLAMA
+✓ model        gemma4:12b
+✗ model        bge-m3 is missing
+               fix: ollama pull bge-m3
+✓ pdftotext    /usr/bin/pdftotext
+✓ opener       /usr/bin/xdg-open
+
+Not ready: fix the items marked ✗, then run tarxiv init again.

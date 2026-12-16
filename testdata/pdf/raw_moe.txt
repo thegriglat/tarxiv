@@ -1,0 +1,38 @@
+arXiv:2412.01234v1 [cs.CL] 15 Dec 2024
+Preprint. Under review.
+
+Sparse Routing for Mixture of Experts
+
+1
+
+Introduction
+
+Mixture-of-experts models route each to-
+ken to a small subset of experts. The rout-
+ing network is trained jointly with the ex-
+perts, which often leads to load imbal-
+ance.
+
+Page 1 of 3
+Preprint. Under review.
+
+We propose entropy-regularized routing that
+reduces imbalance by a factor of three.
+ﬁne-tuning is not required.
+
+2.1
+
+Setup
+
+We train on 8 GPUs with 2 experts per token.
+
+Page 2 of 3
+Preprint. Under review.
+
+References
+
+[1] N. Shazeer. Outrageously large neural networks. 2017.
+[2] W. Fedus. Switch transformers. 2021.
+
+Page 3 of 3
+

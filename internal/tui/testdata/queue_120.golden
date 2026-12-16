@@ -1,0 +1,30 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru                                                                     
+      Статья      Название                                  Попытки  Время / ошибка                                     
+ ▐ ── PDF ✗3 ────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+   ⠋  2612.11799  RAGBench-2: A Harder Benchmark for Retr…  1/3      0:04                                               
+   ✗  2612.11651  Judging the Judges: LLM Relevance Label…  3/3      HTTP 404 Not Found (11:57)                         
+   ✗  2612.11022  Retrieval Heads in Long-Context Transfo…  3/3      HTTP 404 Not Found (11:57)                         
+   ✗  2612.10393  Hierarchical Attention under Distributi…  3/3      HTTP 404 Not Found (11:57)                         
+   ◌  2612.11318  Calibrated Uncertainty for Retrieval-Au…  0/3                                                         
+   ◌  2612.10837  Adaptive Chunking for Long Documents      0/3                                                         
+   ◌  2612.10356  Robust Alignment in Mixture-of-Experts    0/3                                                         
+   ── LLM ✗3 ────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+   ⠋  2612.11762  Ring Attention Revisited                  1/3      0:42                                               
+   ✗  2612.11614  Expert Merging Without Retraining         3/3      ollama: context deadline exceeded (11:50)          
+   ✗  2612.10911  Contrastive Decoding for Scientific QA    3/3      ollama: context deadline exceeded (11:50)          
+   ✗  2612.10208  Chunk-Level Efficient Retrieval in Mixt…  3/3      ollama: context deadline exceeded (11:50)          
+   ◌  2612.11799  RAGBench-2: A Harder Benchmark for Retr…  0/3                                                         
+   ◌  2612.11318  Calibrated Uncertainty for Retrieval-Au…  0/3                                                         
+   ◌  2612.11281  Mixture of Depths for Efficient Transfo…  0/3                                                         
+   ◌  2612.10837  Adaptive Chunking for Long Documents      0/3                                                         
+   ◌  2612.10800  Sparse Embeddings for Scientific QA       0/3                                                         
+   ◌  2612.10356  Robust Alignment in Mixture-of-Experts    0/3                                                         
+   ◌  2612.10319  Causal Tokenization for Long Documents    0/3                                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [queue] download 18                                                                                                    
+                                                                                                                        

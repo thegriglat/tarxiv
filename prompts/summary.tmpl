@@ -1,0 +1,29 @@
+{{/* DRAFT — будет доработано по опыту эксплуатации */ -}}
+{{/* User-сообщение для tarxiv-summarizer. Контракт переменных: docs/PROMPTS.md */ -}}
+Summarize this paper for triage. Output language: {{.Language}}.
+
+Title: {{.Title}}
+{{- if .Categories}}
+arXiv categories: {{range $i, $c := .Categories}}{{if $i}}, {{end}}{{$c}}{{end}}
+{{- end}}
+
+Abstract:
+{{.Abstract}}
+{{if .Text}}
+Paper text (pdftotext, noisy, references and appendices removed{{if .Truncated}}, truncated to fit — the end of the paper is missing{{end}}):
+<paper>
+{{.Text}}
+</paper>
+{{else}}
+The full text is not available: use only the title and abstract, and do not invent numbers.
+{{end}}
+{{- if .AcceptedTags}}
+Tag vocabulary already in use (reuse a tag only if this paper is really about it; otherwise create new precise tags): {{range $i, $t := .AcceptedTags}}{{if $i}}, {{end}}{{$t}}{{end}}
+{{- end}}
+{{- if .RejectedTags}}
+Forbidden tags (never output these): {{range $i, $t := .RejectedTags}}{{if $i}}, {{end}}{{$t}}{{end}}
+{{- end}}
+
+Reply with exactly one JSON object and nothing else (no Markdown fences, no comments), with these keys in this order:
+{"kind": "method|system|benchmark|survey|theory|position", "level": 1|2|3|4|5, "problem": "...", "approach": "...", "results": ["...", "..."], "prerequisites": ["...", "..."], "topic": "...", "read_if": "...", "one_liner": "...", "tags": ["...", "...", "..."]}
+Remember: level is a bare integer for the minimum reader: 1–2 for surveys, tutorials, essays and position papers, 3 for most method, system and benchmark papers, 4 when the text relies on the recent methods of a specific line of work without explaining them, 5 when its core is proofs built on the formal apparatus of a narrow niche; topic 3–6 words; one_liner ≤ 90 characters; text fields in {{.Language}}; tags in English kebab-case.

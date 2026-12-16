@@ -1,0 +1,24 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru                                                                     
+    Название                                                                                Ур  Теги                    
+ ── ср 16 дек ───────────────────────────────────────────────────────────────────────────────────────────────────────── 
+ ▐✶ Late-Chunking Retrieval: Encoding Before Splitting Improves Dense Retrieval             3   [rag]                   
+  ∙ Sparse MoE Routing with Entropy Balancing                                               4   [moe]                   
+  ∙ RAGBench-2: A Harder Benchmark for Retrieval-Augmented Generation                                               ⇣ ◌ 
+  ∙ Ring Attention Revisited                                                                    [long-context]        ⠋ 
+  ✶ Self-Routing Agents for Multi-Retriever Question Answering                              3   [agents] +2             
+  ∙ On Generalization of Sparse Mixture Models                                              5   [moe]                   
+  ∙ Judging the Judges: LLM Relevance Labels vs Human Assessors                             2   [eval]              ✗   
+  ∙ Expert Merging Without Retraining                                                           [moe]                 ✗ 
+  ∙ Tokenizer-Free Language Models at Scale                                                 3                       ◦   
+  ✶ Semantic Chunk Boundaries for Long Documents                                            2   [rag]                   
+ ── вт 15 дек ───────────────────────────────────────────────────────────────────────────────────────────────────────── 
+    Hierarchical Chunk Graphs                                                               3   [rag]                   
+    Sparse-Dense Fusion Revisited                                                           2   [rag]                   
+  ∙ Long-Context Embedders for RAG                                                          2   [long-context] +1       
+    FlashDecoding-3: Fast Decoding of Long Contexts                                         4   [long-context]          
+    Contrastive Pretraining of Scientific Retrievers                                        3   [rag]                   
+  ∙ Calibrated Uncertainty for Retrieval-Augmented Answers                                                          ◦ ◌ 
+    Mixture of Depths for Efficient Transformers                                                                      ◌ 
+    Benchmarking Russian Retrieval Models                                                   1   [eval]                  
+ [все] 1/50                                                                                                             
+ Компактный режим: одна строка на статью                                                                                

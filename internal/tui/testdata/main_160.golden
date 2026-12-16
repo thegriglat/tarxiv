@@ -1,0 +1,30 @@
+ все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru                                                                                                             
+    Название / Кратко                                                          Ур      │  Late-Chunking Retrieval: Encoding Before Splitting Improves Dense     
+ ── ср 16 дек ──────────────────────────────────────────────────────────────────────── │  Retrieval                                                             
+ ▐✶ Late-Chunking Retrieval: Encoding Before Splitting Improves Dense Retrie…  3       │  ∙ ✶ 2612.11873v1 · cs.CL · 16 дек · Petrov, Natarajan                 
+ ▐  чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения                       │  позднее чанкирование для dense-поиска · метод · Уровень 3             
+  ∙ Sparse MoE Routing with Entropy Balancing                                  4       │  Нужно знать: dense retrieval, эмбеддинги токенов, nDCG                
+    роутинг по энтропии снижает дисбаланс экспертов в 3 раза                           │  [rag]  предложено: chunking, beir                                     
+  ∙ RAGBench-2: A Harder Benchmark for Retrieval-Augmented Generation              ⇣ ◌ │                                                                        
+    We propose a benchmark for ragbench-2: a harder benchmark for retrieval-augmented… │  чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения          
+  ∙ Ring Attention Revisited                                                         ⠋ │  Читать, если  строите RAG по длинным документам                       
+    We study ring attention revisited.                                                 │                                                                        
+  ✶ Self-Routing Agents for Multi-Retriever Question Answering                 3       │  Проблема      при обычном подходе теряется контекст документа;        
+    агент сам выбирает retriever; +7 EM на HotpotQA                                    │                качество на длинных текстах проседает                   
+  ∙ On Generalization of Sparse Mixture Models                                 5       │  Подход        авторы кодируют документ целиком и переносят агрегацию  
+    теория; полезно, только если занимаетесь PAC-Bayes                                 │                на последний шаг, не меняя индекс                       
+  ∙ Judging the Judges: LLM Relevance Labels vs Human Assessors                2   ✗   │  Результаты    - +4.1 nDCG@10 на BEIR (среднее по 13 задачам)          
+    LLM-разметка совпадает с асессорами в 86% случаев                                  │                - без изменения индекса и дообучения                    
+  ∙ Expert Merging Without Retraining                                                ✗ │                - в 1.3 раза медленнее индексирование                   
+    We introduce a new approach to expert merging without retraining.                  │                                                                        
+  ∙ Tokenizer-Free Language Models at Scale                                    3   ◦   │  Abstract ▸   Текст (10 стр.) ▸   Ctrl-O: PDF                          
+    байтовая модель 1B догоняет BPE при вдвое большем бюджете                          │                                                                        
+  ✶ Semantic Chunk Boundaries for Long Documents                               2       │                                                                        
+    границы чанков по семантике дают +2 Recall@10                                      │                                                                        
+ ── вт 15 дек ──────────────────────────────────────────────────────────────────────── │                                                                        
+    Hierarchical Chunk Graphs                                                  3       │                                                                        
+    иерархия чанков вместо плоского индекса для длинных PDF                            │                                                                        
+    Sparse-Dense Fusion Revisited                                              2       │                                                                        
+    простая RRF-смесь BM25 и dense не уступает обучаемой                               │                                                                        
+ [все] 1/50                                                                            │ [все] 1/50 · 2612.11873v1                                              
+                                                                                                                                                                

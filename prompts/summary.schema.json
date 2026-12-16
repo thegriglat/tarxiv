@@ -1,0 +1,76 @@
+{
+  "$comment": "DRAFT — будет доработано по опыту эксплуатации. Контракт ответа tarxiv-summarizer (prompt v2). Go-код разбирает каждый ответ мягко (internal/summary.Parse); в Ollama как format схема передаётся только при повторе после невалидного ответа (constrained decoding портит кириллицу, см. docs/BENCH.md). Порядок полей важен: kind и level — первыми (так уровень меньше «заражается» жаргоном из results), topic → read_if → one_liner — после разбора статьи. maxLength для one_liner намеренно не задан (грамматика обрезает строку посреди слова) — длину ≤ 90 проверяет Go-код, см. docs/PROMPTS.md.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "method",
+        "system",
+        "benchmark",
+        "survey",
+        "theory",
+        "position"
+      ]
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "problem": {
+      "type": "string"
+    },
+    "approach": {
+      "type": "string"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "topic": {
+      "type": "string"
+    },
+    "read_if": {
+      "type": "string"
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 20
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "minItems": 3,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "kind",
+    "level",
+    "problem",
+    "approach",
+    "results",
+    "prerequisites",
+    "topic",
+    "read_if",
+    "one_liner",
+    "tags"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,24 @@
+2612.00002v1  Sparse Retrieval Revisited
+  Ada Lovelace, Alan Turing
+  2026-12-10 · cs.CL · new · tags: llm-evaluation, rag
+  https://arxiv.org/abs/2612.00002v1
+
+  BM25 still wins on short queries
+
+Problem
+  Retrieval-augmented generation retrieves too many irrelevant chunks for long
+  questions.
+
+Approach
+  Late chunking: embed the whole document first, then pool token embeddings per
+  chunk.
+
+Results
+  • +4.1 nDCG@10 on BEIR
+  • 2x fewer chunks retrieved at equal recall
+
+Read if
+  you build RAG pipelines over long documents.
+
+  Suggested tags: late-chunking, llm-evaluation, rag
+  summary from pdf, tarxiv-summarizer, 2026-12-15

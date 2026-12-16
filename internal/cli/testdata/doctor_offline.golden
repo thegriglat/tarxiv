@@ -1,0 +1,12 @@
+✓ config       $HOME/config/tarxiv/config.yml
+✓ database     $HOME/data/tarxiv/tarxiv.db (sqlite-vec v0.1.6)
+✗ ollama       not reachable at $OLLAMA
+               fix: curl -fsSL https://ollama.com/install.sh | sh
+✗ pdftotext    not found (needed to read PDFs)
+               fix: sudo dnf install poppler-utils
+! opener       xdg-open not found: PDFs cannot be opened from the TUI
+               fix: sudo dnf install xdg-utils   (or set ui.open_cmd in $HOME/config/tarxiv/config.yml)
+
+library: 0 papers (0 new), 0 summarized, 0 embedded
+
+Not ready: fix the items marked ✗, then run tarxiv doctor again.
