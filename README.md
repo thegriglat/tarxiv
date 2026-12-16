@@ -94,7 +94,7 @@ Without a command `tarxiv` starts the TUI. The commands make the library scripta
 | `tarxiv ask "question"` | RAG answer with `[n]` citations, then the papers found |
 | `tarxiv add ID...` / `add -` | add papers by arXiv id or URL and queue them |
 | `tarxiv mark seen\|later\|new\|fav\|unfav ID...` | set the reading status or favourite flag |
-| `tarxiv cache` / `cache clean` | cache statistics / delete PDFs and text older than `cache.max_age_days` |
+| `tarxiv cache stat` / `cache clean` | cache and per-feed statistics / delete papers outside the configured feeds (favourites and "later" are kept) and PDFs/text older than `cache.max_age_days` |
 | `tarxiv resummarize --stale\|--all\|ID...` | summarize again after a prompt or model change |
 | `tarxiv completion bash\|zsh\|fish` | shell completion |
 
@@ -222,7 +222,8 @@ tarxiv follows the XDG base directory spec (`XDG_CONFIG_HOME`, `XDG_DATA_HOME`, 
 | PDFs and text | `~/.cache/tarxiv/{pdf,text}/` |
 | Log, prompt history, pipeline lock | `~/.local/state/tarxiv/{tarxiv.log,history.json,pipeline.lock}` |
 
-Deleting the cache (or `tarxiv cache clean`) only removes PDFs and extracted text; `tarxiv fetch --fill-cache` brings them back. Summaries and embeddings, which make up your searchable memory, are kept in the database.
+Deleting the cache (or the age-based part of `tarxiv cache clean`) only removes PDFs and extracted text; `tarxiv fetch --fill-cache` brings them back. Summaries and embeddings, which make up your searchable memory, are kept in the database.
+`tarxiv cache clean` also deletes papers that came only from feeds you have removed from the config, including their summaries; it asks first (or needs `--yes`), and `--dry-run` lists them.
 
 ## Development
 

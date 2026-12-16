@@ -192,9 +192,13 @@ func TestCache(t *testing.T) {
 	out := te.mustRun("cache")
 	golden(t, "cache", strings.ReplaceAll(out, te.paths.CacheDir, "$CACHE"))
 
-	t.Run("clean needs max_age_days or --older-than", func(t *testing.T) {
+	if out2 := te.mustRun("cache", "stat"); out2 != out {
+		t.Errorf("cache stat differs from cache:\n%s", out2)
+	}
+
+	t.Run("clean without max_age_days deletes no files", func(t *testing.T) {
 		code, out, errOut := te.run("cache", "clean")
-		if code != 0 || out != "" || !strings.Contains(errOut, "max_age_days is 0") {
+		if code != 0 || out != "" || !strings.Contains(errOut, "deleted 0 papers") || !strings.Contains(errOut, "max_age_days is 0") {
 			t.Errorf("exit %d %q %q", code, out, errOut)
 		}
 	})
@@ -202,7 +206,7 @@ func TestCache(t *testing.T) {
 		code, out, errOut := te.run("cache", "clean", "--dry-run", "--older-than", "60d")
 		// 2612.00004 is a favourite, 2612.00002's text is new.
 		want := te.paths.PDFPath("2612.00005", 1) + "\n" + te.paths.TextPath("2612.00005", 1) + "\n"
-		if code != 0 || out != want || !strings.Contains(errOut, "would delete 2 files, 2.0 KiB") {
+		if code != 0 || out != want || !strings.Contains(errOut, "would delete 0 papers outside the configured feeds, 2 files, 2.0 KiB") {
 			t.Errorf("exit %d\n%q\nwant %q\n%s", code, out, want, errOut)
 		}
 		if !fileExists(te.paths.PDFPath("2612.00005", 1)) {
@@ -211,7 +215,7 @@ func TestCache(t *testing.T) {
 	})
 	t.Run("clean", func(t *testing.T) {
 		code, _, errOut := te.run("cache", "clean", "--older-than", "60d")
-		if code != 0 || !strings.Contains(errOut, "deleted 2 files") {
+		if code != 0 || !strings.Contains(errOut, ", 2 files") {
 			t.Fatalf("exit %d: %s", code, errOut)
 		}
 		if fileExists(te.paths.PDFPath("2612.00005", 1)) || !fileExists(te.paths.PDFPath("2612.00004", 1)) {
@@ -232,6 +236,74 @@ func TestCache(t *testing.T) {
 		code, _, errOut := te.run("cache", "clean", "--older-than", "1d")
 		if code != ExitFatal || !strings.Contains(errOut, "the tarxiv TUI (pid") || !strings.Contains(errOut, "quit it first") {
 			t.Errorf("exit %d: %s", code, errOut)
+		}
+	})
+}
+
+func TestCachePrune(t *testing.T) {
+	te := newTestEnv(t, testConfig)
+	te.seedLibrary()
+	// The rag feed is removed from the config.
+	cfg := strings.Replace(testConfig, "  - name: rag\n    categories: [cs.CL, cs.IR]\n    query: 'abs:RAG'\n", "", 1)
+	if cfg == testConfig {
+		t.Fatal("rag feed not removed")
+	}
+	if err := os.WriteFile(te.paths.ConfigFile, []byte(cfg), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	squash := func(s string) string { return strings.Join(strings.Fields(s), " ") }
+	out := squash(te.mustRun("cache", "stat"))
+	for _, want := range []string{"removed feeds 3 (rag)", "kept 1 (favourite or later)", "to clean 2 (2.0 KiB cached;"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("stat lacks %q:\n%s", want, out)
+		}
+	}
+
+	t.Run("dry run", func(t *testing.T) {
+		code, out, errOut := te.run("cache", "clean", "--dry-run")
+		// 2612.00004 is a favourite.
+		want := "2612.00005\tLate Chunking for Long-Context Retrieval\n2612.00002\tSparse Retrieval Revisited\n"
+		if code != 0 || out != want || !strings.Contains(errOut, "would delete 2 papers outside the configured feeds (1 favourite/later kept), 3 files") ||
+			!strings.Contains(errOut, "removed feeds: rag") {
+			t.Errorf("exit %d\n%q\nwant %q\n%s", code, out, want, errOut)
+		}
+	})
+	t.Run("not a terminal needs --yes", func(t *testing.T) {
+		code, _, errOut := te.run("cache", "clean")
+		if code != ExitFatal || !strings.Contains(errOut, "pass --yes") {
+			t.Errorf("exit %d: %s", code, errOut)
+		}
+		if !fileExists(te.paths.PDFPath("2612.00005", 1)) {
+			t.Error("deleted without --yes")
+		}
+	})
+	t.Run("terminal answer no", func(t *testing.T) {
+		te.tty, te.stdin = true, "n\n"
+		defer func() { te.tty, te.stdin = false, "" }()
+		code, _, errOut := te.run("cache", "clean")
+		if code != ExitFatal || !strings.Contains(errOut, "delete 2 papers with their summaries? [y/N]") {
+			t.Errorf("exit %d: %s", code, errOut)
+		}
+	})
+	t.Run("clean", func(t *testing.T) {
+		code, _, errOut := te.run("cache", "clean", "--yes")
+		if code != 0 || !strings.Contains(errOut, "deleted 2 papers") {
+			t.Fatalf("exit %d: %s", code, errOut)
+		}
+		if fileExists(te.paths.PDFPath("2612.00005", 1)) || fileExists(te.paths.TextPath("2612.00002", 1)) ||
+			!fileExists(te.paths.PDFPath("2612.00004", 1)) {
+			t.Error("wrong files deleted")
+		}
+		st := te.store()
+		ctx := context.Background()
+		for id, want := range map[string]bool{"2612.00005": false, "2612.00002": false, "2612.00004": true, "2612.00003": true} {
+			if _, err := st.GetPaper(ctx, id); (err == nil) != want {
+				t.Errorf("%s present = %v", id, err == nil)
+			}
+		}
+		out := squash(te.mustRun("cache", "stat"))
+		if strings.Contains(out, "removed feeds") || !strings.Contains(out, "added by id 1") {
+			t.Errorf("stat after clean:\n%s", out)
 		}
 	})
 }

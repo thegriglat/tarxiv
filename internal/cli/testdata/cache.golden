@@ -1,12 +1,17 @@
-papers       5
-  with PDF   2
-  with text  2
-  missing    1        (nothing cached)
-  failed     1        (no PDF or text extraction failed)
-cache size   3.0 KiB  (PDF 3.0 KiB, text 32 B)
-cache dir    $CACHE
-jobs         pending  running  failed
-  download   1        0        1
-  extract    0        0        0
-  summarize  1        0        0
-  embed      0        0        0
+papers         5
+  with PDF     2
+  with text    2
+  missing      1        (nothing cached)
+  failed       1        (no PDF or text extraction failed)
+cache size     3.0 KiB  (PDF 3.0 KiB, text 32 B)
+cache dir      $CACHE
+feeds          papers
+  rag          3
+  sys          2
+  evals        -  (tag feed)
+  added by id  0
+jobs           pending  running  failed
+  download     1        0        1
+  extract      0        0        0
+  summarize    1        0        0
+  embed        0        0        0
