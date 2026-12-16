@@ -112,7 +112,7 @@ Sorted by `published_at desc, id desc` (rag — by rank). By default an item is 
 | 2 | space |
 | 3… | line 1: **title**: new papers use `title.new` (bright white bold), seen ones `title.seen` (248: quieter than new, but brighter than the dim one-liner at 245), the rest (later, outside the library) `title`; truncated with `…` only where the right-hand columns begin |
 | right | **"Lvl"** («Ур») — the `level` digit 1–5 (dim; empty if unknown) · `[tags]` (accepted, space-separated, `+N` tail, dim) · glyph column (no header): PDF glyph, space, analysis glyph |
-| line 2 | indented under the title: the **"Gist" one-liner** («Кратко», dim); until a summary exists, the first sentence of the abstract (dim); empty if there is none |
+| line 2 | indented two cells past the start of the title: the **"Gist" one-liner** («Кратко», dim); until a summary exists, the first sentence of the abstract (dim); empty if there is none |
 
 There are at least 2 spaces between the title and each right-hand column; the title is truncated before it touches a column.
 There is no "About" (`topic`) column in the list: the topic is long, was almost always truncated and repeated the one-liner; it is in

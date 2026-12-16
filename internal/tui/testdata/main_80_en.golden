@@ -2,23 +2,23 @@
     Title / Summary                                                     Lv      
  ── Wed 16 Dec ──────────────────────────────────────────────────────────────── 
  ▐✶ Late-Chunking Retrieval: Encoding Before Splitting Improves Dense…  3       
- ▐  chunking after the encoder gives +4.1 nDCG on BEIR without fine-tuning      
+ ▐    chunking after the encoder gives +4.1 nDCG on BEIR without fine-tuning    
   ∙ Sparse MoE Routing with Entropy Balancing                           4       
-    entropy routing cuts expert imbalance threefold                             
+      entropy routing cuts expert imbalance threefold                           
   ∙ RAGBench-2: A Harder Benchmark for Retrieval-Augmented Generation       ⇣ ◌ 
-    We propose a benchmark for ragbench-2: a harder benchmark for retrieval-au… 
+      We propose a benchmark for ragbench-2: a harder benchmark for retrieval-… 
   ∙ Ring Attention Revisited                                                  ⠋ 
-    We study ring attention revisited.                                          
+      We study ring attention revisited.                                        
   ✶ Self-Routing Agents for Multi-Retriever Question Answering          3       
-    the agent picks the retriever itself; +7 EM on HotpotQA                     
+      the agent picks the retriever itself; +7 EM on HotpotQA                   
   ∙ On Generalization of Sparse Mixture Models                          5       
-    theory; useful only if you work on PAC-Bayes                                
+      theory; useful only if you work on PAC-Bayes                              
   ∙ Judging the Judges: LLM Relevance Labels vs Human Assessors         2   ✗   
-    LLM labels agree with human assessors in 86% of cases                       
+      LLM labels agree with human assessors in 86% of cases                     
   ∙ Expert Merging Without Retraining                                         ✗ 
-    We introduce a new approach to expert merging without retraining.           
+      We introduce a new approach to expert merging without retraining.         
   ∙ Tokenizer-Free Language Models at Scale                             3   ◦   
-    a 1B byte-level model matches BPE at twice the budget                       
+      a 1B byte-level model matches BPE at twice the budget                     
   ✶ Semantic Chunk Boundaries for Long Documents                        2       
  [all] 1/50                                                                     
                                                                                 

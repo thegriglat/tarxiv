@@ -1,16 +1,16 @@
  все 12 │ ✶ 7 │ ◷ 4 │ rag 9 │ ml 4 │ moe 3 │ nlp-ru │ :abs:"late chunking" ✕                                            
     Название / Кратко                                                                       Ур  Теги                    
  ▐✶ Late-Chunking Retrieval: Encoding Before Splitting Improves Dense Retrieval             3   [rag]                   
- ▐  чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения                                                        
+ ▐    чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения                                                      
     Chunking Matters: A Study of Segmentation                                                                           
-    We systematically compare 9 chunking strategies on 6 retrieval benchmarks.                                          
+      We systematically compare 9 chunking strategies on 6 retrieval benchmarks.                                        
     Late Interaction Meets Late Chunking                                                                                
-    We combine late interaction with late chunking for long documents.                                                  
+      We combine late interaction with late chunking for long documents.                                                
     Long-Document Retrieval with Sliding Windows                                                                        
-    We revisit sliding windows for dense retrieval over long documents.                                                 
+      We revisit sliding windows for dense retrieval over long documents.                                               
   ∙ Sparse MoE Routing with Entropy Balancing                                               4   [moe]                   
-    роутинг по энтропии снижает дисбаланс экспертов в 3 раза                                                            
+      роутинг по энтропии снижает дисбаланс экспертов в 3 раза                                                          
     Chunking Matters: A Study of Segmentation                                                                           
-    We systematically compare 9 chunking strategies on 6 retrieval benchmarks.                                          
+      We systematically compare 9 chunking strategies on 6 retrieval benchmarks.                                        
  [:abs:"late chunking"] 1/214 · в библиотеке: 13                                                                        
  arXiv: загружено 50 из 214                                                                                             

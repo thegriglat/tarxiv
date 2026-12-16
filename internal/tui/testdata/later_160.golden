@@ -2,15 +2,15 @@
     Название / Кратко                                                          Ур      │  Self-Routing Agents for Multi-Retriever Question Answering            
  ── ср 16 дек ──────────────────────────────────────────────────────────────────────── │  ◷ ✶ 2612.11725v2 · cs.CL · 16 дек · Sato, Rossi и ещё 8               
  ▐✶ Self-Routing Agents for Multi-Retriever Question Answering                 3       │  агенты выбирают retriever в QA · метод · Уровень 3                    
- ▐  агент сам выбирает retriever; +7 EM на HotpotQA                                    │  Нужно знать: RAG, LLM-агенты, HotpotQA                                
+ ▐    агент сам выбирает retriever; +7 EM на HotpotQA                                  │  Нужно знать: RAG, LLM-агенты, HotpotQA                                
  ── пн 14 дек ──────────────────────────────────────────────────────────────────────── │  [agents] [long-context] [rag]  предложено: retrieval-augmented-gener… 
   ◷ Contrastive Decoding for Scientific QA                                           ✗ │                                                                        
-    We present a systematic analysis of contrastive decoding for scientific qa.        │  агент сам выбирает retriever; +7 EM на HotpotQA                       
+      We present a systematic analysis of contrastive decoding for scientific qa.      │  агент сам выбирает retriever; +7 EM на HotpotQA                       
  ── вс 13 дек ──────────────────────────────────────────────────────────────────────── │  Читать, если  строите RAG по длинным документам                       
   ◷ Adaptive Routing for Scientific QA                                         2       │                                                                        
-    роутинг экспертов ускоряет инференс в 5 раза без дообучения                        │  Проблема      при обычном подходе теряется контекст документа;        
+      роутинг экспертов ускоряет инференс в 5 раза без дообучения                      │  Проблема      при обычном подходе теряется контекст документа;        
  ── сб 12 дек ──────────────────────────────────────────────────────────────────────── │                качество на длинных текстах проседает                   
   ◷ Robust Routing in Mixture-of-Experts                                       5       │  Подход        авторы кодируют документ целиком и переносят агрегацию  
-    простая эвристика сокращает галлюцинации на 50% на 5 из 6 бенчмарков               │                на последний шаг, не меняя индекс                       
+      простая эвристика сокращает галлюцинации на 50% на 5 из 6 бенчмарков             │                на последний шаг, не меняя индекс                       
  [◷] 1/4                                                                               │ [◷] 1/4 · 2612.11725v2                                                 
                                                                                                                                                                 

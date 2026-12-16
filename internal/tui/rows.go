@@ -256,14 +256,19 @@ func dropCells(s string, n int) string {
 	return cutLeft(s, n)
 }
 
+// oneLinerIndent is the extra indent of an item's second line.
+const oneLinerIndent = 2
+
 // itemLine renders line part (0 title, 1 one-liner) of a paper item.
 func itemLine(r *PaperRow, lay colLayout, part int, cursor bool, hs int, g *glyphSet, frame int) segs {
 	out := make(segs, 0, 12)
 	out = append(out, barSeg(cursor, g))
 	if part == 1 {
-		out = append(out, seg{strings.Repeat(" ", prefixW-1+lay.rank), ""})
+		// The one-liner is indented under the title so the two lines of an
+		// item read apart even when their colours are close (seen papers).
+		out = append(out, seg{strings.Repeat(" ", prefixW-1+lay.rank+oneLinerIndent), ""})
 		ol := oneLinerSeg(r)
-		return append(out, seg{trunc(dropCells(ol.text, hs), lay.w-prefixW-lay.rank), ol.elem})
+		return append(out, seg{trunc(dropCells(ol.text, hs), max(lay.w-prefixW-lay.rank-oneLinerIndent, 0)), ol.elem})
 	}
 	out = append(out, markerSeg(r, g), seg{" ", ""})
 	if lay.rank > 0 {

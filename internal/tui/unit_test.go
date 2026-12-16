@@ -90,7 +90,7 @@ func TestItemLines(t *testing.T) {
 	if l1 != want {
 		t.Errorf("line 1:\n got %q\nwant %q", l1, want)
 	}
-	if l2 := itemLine(&r, lay, 1, false, 0, g, 0).plain(); l2 != "   чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения" {
+	if l2 := itemLine(&r, lay, 1, false, 0, g, 0).plain(); l2 != "     чанкинг после энкодера даёт +4.1 nDCG на BEIR без дообучения" {
 		t.Errorf("line 2: %q", l2)
 	}
 	// The title is cut two cells before the right-hand columns.
